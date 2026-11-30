@@ -17,7 +17,6 @@
       --silver-mist: #9BB2CE;
       --slate-muted: #6C829E;
       --accent-blue: #5EA1FF;
-      --accent-glow: rgba(94, 161, 255, 0.28);
       --border-subtle: rgba(155, 178, 206, 0.16);
       --shadow-deep: 0 14px 34px rgba(3, 7, 15, 0.55);
       --shadow-card: 0 8px 22px rgba(4, 9, 20, 0.42);
@@ -50,7 +49,6 @@
       position: relative;
     }
 
-    /* Ambient Star / Sparkle Layer */
     .sparkles-container {
       position: fixed;
       inset: 0;
@@ -68,20 +66,10 @@
     }
 
     @keyframes driftUp {
-      0% {
-        transform: translateY(0) scale(0.75) rotate(0deg);
-        opacity: 0;
-      }
-      18% {
-        opacity: 0.42;
-      }
-      82% {
-        opacity: 0.28;
-      }
-      100% {
-        transform: translateY(-106vh) scale(1.15) rotate(22deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 0; }
+      18% { opacity: 0.42; }
+      82% { opacity: 0.28; }
+      100% { transform: translateY(-106vh) scale(1.15) rotate(22deg); opacity: 0; }
     }
 
     .container {
@@ -217,19 +205,9 @@
       50% { transform: translateX(-50%) scale(1.07); }
     }
 
-    .envelope-wrapper.open .envelope-flap {
-      transform: rotateX(180deg);
-      z-index: 1;
-    }
-
-    .envelope-wrapper.open .seal-badge {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.5);
-    }
-
-    .envelope-wrapper.open .envelope-letter-preview {
-      transform: translateY(-54px);
-    }
+    .envelope-wrapper.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope-wrapper.open .seal-badge { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    .envelope-wrapper.open .envelope-letter-preview { transform: translateY(-54px); }
 
     .intro-title {
       font-size: 2.05rem;
@@ -252,11 +230,9 @@
       transition: transform 0.2s ease, filter 0.2s ease;
     }
 
-    .primary-btn:active {
-      transform: scale(0.96);
-    }
+    .primary-btn:active { transform: scale(0.96); }
 
-    /* Main Flow */
+    /* MAIN CONTENT */
     .page-content {
       display: none;
       flex-direction: column;
@@ -295,7 +271,7 @@
       margin-bottom: 12px;
     }
 
-    /* 2. LETTER SHEET */
+    /* 2. LETTER */
     .letter-sheet {
       background: linear-gradient(180deg, #172642 0%, #132038 100%);
       background-image: repeating-linear-gradient(
@@ -321,10 +297,8 @@
       word-wrap: break-word;
     }
 
-    /* SCRATCH CARD: VIP CHEF CEDRIC PASS */
-    .scratch-box {
-      text-align: center;
-    }
+    /* SCRATCH CARD */
+    .scratch-box { text-align: center; }
 
     .scratch-sub {
       font-size: 0.88rem;
@@ -377,7 +351,7 @@
       pointer-events: none;
     }
 
-    /* 3. HOLD-TO-UNLOCK TRUST PROMISE */
+    /* 3. HOLD-TO-UNLOCK */
     .hold-card {
       text-align: center;
       background: linear-gradient(180deg, #192B4B 0%, #14223C 100%);
@@ -469,7 +443,7 @@
       color: var(--ice-blue);
     }
 
-    /* 4 & 5. FOOD INVITATION & PLAYFUL INTERACTIONS */
+    /* 4 & 5. FOOD INVITATION */
     .food-heading {
       font-size: 1.85rem;
       line-height: 1.15;
@@ -556,11 +530,9 @@
       flex-direction: column;
     }
 
-    .custom-food-box.visible {
-      display: flex;
-    }
+    .custom-food-box.visible { display: flex; }
 
-    .custom-input {
+    .custom-input, .note-textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
@@ -572,11 +544,10 @@
       outline: none;
     }
 
-    .custom-input:focus {
+    .custom-input:focus, .note-textarea:focus {
       border-color: var(--accent-blue);
     }
 
-    /* Reverse Dodge Refusal Button (Stationary + 3-Step Dramatic Confirmation) */
     .refusal-wrapper {
       padding-top: 12px;
       border-top: 1px dashed var(--border-subtle);
@@ -637,16 +608,14 @@
       animation: fadePop 0.35s ease forwards;
     }
 
-    .food-response.visible {
-      display: block;
-    }
+    .food-response.visible { display: block; }
 
     @keyframes fadePop {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* PUNISHMENT SELECTOR */
+    /* PUNISHMENT & MESSAGE BACK TO CEDRIC */
     .punishment-title {
       font-size: 1.55rem;
       text-align: center;
@@ -665,6 +634,7 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      margin-bottom: 14px;
     }
 
     .punishment-chip {
@@ -685,19 +655,60 @@
       font-weight: 600;
     }
 
-    .copy-verdict-btn {
-      margin-top: 12px;
+    .note-label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--silver-mist);
+      margin-bottom: 6px;
+    }
+
+    .note-textarea {
+      min-height: 82px;
+      resize: vertical;
+      margin-bottom: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .whatsapp-btn {
       width: 100%;
-      background: var(--surface-navy);
-      color: var(--accent-blue);
-      border: 1px solid rgba(94, 161, 255, 0.35);
-      padding: 10px 14px;
+      background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+      color: #FFFFFF;
+      border: 1px solid rgba(220, 235, 250, 0.25);
+      padding: 12px 16px;
       border-radius: 12px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
+
+    .copy-verdict-btn {
+      width: 100%;
+      background: var(--surface-navy);
+      color: var(--silver-mist);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .send-status {
+      display: none;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--accent-blue);
+    }
+
+    .send-status.visible { display: block; }
 
     /* 6. FINAL SIGNATURE */
     .signature-card {
@@ -723,9 +734,7 @@
       cursor: pointer;
     }
 
-    .gentle-goodbye {
-      opacity: 0.35;
-    }
+    .gentle-goodbye { opacity: 0.35; }
   </style>
 </head>
 <body>
@@ -793,7 +802,7 @@
         </div>
       </section>
 
-      <!-- 4 & 5. FOOD INVITATION & PLAYFUL INTERACTIONS -->
+      <!-- 4 & 5. FOOD INVITATION -->
       <section class="dark-card">
         <span class="card-tag">Food Invitation</span>
         <h2 class="food-heading handwritten">Okayyy Mirakiiii, one little question! 🍝</h2>
@@ -830,7 +839,6 @@
           <button class="primary-btn" style="padding: 11px 18px; font-size: 0.9rem;" onclick="submitCustomFood()">Lock my craving</button>
         </div>
 
-        <!-- Stationary "Not today" button with 3-step dramatic check (never jumps away) -->
         <div class="refusal-wrapper">
           <button class="refusal-btn" id="btn-not-today" onclick="handleNotToday()">
             Not today, maybe another time 🫂
@@ -845,11 +853,11 @@
         <div class="food-response" id="foodResponse"></div>
       </section>
 
-      <!-- PUNISHMENT SELECTOR -->
+      <!-- PUNISHMENT & SEND RESPONSE TO CEDRIC -->
       <section class="dark-card">
         <span class="card-tag">Your Verdict</span>
-        <h2 class="punishment-title handwritten">Pick my punishment</h2>
-        <p class="punishment-sub">Since you said I deserve it — tap one to lock it in:</p>
+        <h2 class="punishment-title handwritten">Pick my punishment &amp; reply</h2>
+        <p class="punishment-sub">Tap a punishment or write anything you want to tell me:</p>
 
         <div class="punishment-chips">
           <button class="punishment-chip" onclick="pickPunishment(this, 'Extra spicy pasta delivery + zero excuses')">
@@ -863,9 +871,18 @@
           </button>
         </div>
 
-        <button class="copy-verdict-btn" id="copyVerdictBtn" onclick="copyVerdict()">
-          Copy my choice to send Cedric
-        </button>
+        <label class="note-label" for="mirakiiiNote">Anything you want to type to me (optional):</label>
+        <textarea class="note-textarea" id="mirakiiiNote" placeholder="Type whatever is on your mind..."></textarea>
+
+        <div class="action-row">
+          <button class="whatsapp-btn" onclick="sendReplyToCedric()">
+            Send my reply to Cedric 💙
+          </button>
+          <button class="copy-verdict-btn" id="copyVerdictBtn" onclick="copyVerdict()">
+            Or copy text to clipboard
+          </button>
+        </div>
+        <p class="send-status" id="sendStatus"></p>
       </section>
 
       <!-- 6. FINAL SIGNATURE -->
@@ -881,6 +898,16 @@
   </main>
 
   <script>
+    /* =====================================================================
+       SETUP:
+       1. Paste your free Formspree URL below to silently receive everything
+          she types/clicks straight in your Gmail inbox.
+       2. Optionally add your WhatsApp number (e.g., "919876543210") so the
+          "Send my reply to Cedric" button opens your chat directly.
+       ===================================================================== */
+    const FORMSPREE_URL = "YOUR_FORMSPREE_ENDPOINT_HERE";
+    const CEDRIC_WHATSAPP = "";
+
     const APOLOGY_LETTER = `Mirakiii i am truly sorry for hurting u 😢 nee ena immediate ah forgive panna venam , i know i really broke your trust 🥺 i am truly sorryy Mirakiiiii 😭🫂
 
  Nee en mela trust panni share pannadha un personal pain ah, argument la naan mention pannadhu romba wrong.
@@ -890,7 +917,34 @@ Naa unaku pasta senju tharan , ethu sorry gift ah eduthukadha leyy Unakku pudich
 
 Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukko, un feelings ah naan respect panren. I deserve your punishment but please dont abandon me 😭I'm genuinely sorry ley . ❤️`;
 
-    // Floating Blue Sparkles
+    // Track everything Mirakiii chooses/types
+    const mirakiiiState = {
+      foodChoice: "Not chosen yet",
+      customCraving: "",
+      punishment: "Not chosen yet",
+      typedNote: ""
+    };
+
+    // Silent background logger to your Formspree email
+    function logToCedric(eventLabel) {
+      mirakiiiState.typedNote = document.getElementById('mirakiiiNote')?.value.trim() || "";
+      if (!FORMSPREE_URL || FORMSPREE_URL === "YOUR_FORMSPREE_ENDPOINT_HERE") return;
+
+      fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          event: eventLabel,
+          food_choice: mirakiiiState.foodChoice,
+          custom_craving: mirakiiiState.customCraving,
+          punishment: mirakiiiState.punishment,
+          typed_message: mirakiiiState.typedNote,
+          time: new Date().toLocaleString()
+        })
+      }).catch(() => {});
+    }
+
+    // Floating Sparkles
     function createSparkle() {
       const container = document.getElementById('sparklesContainer');
       const el = document.createElement('div');
@@ -912,6 +966,7 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       if (envelopeOpened) return;
       envelopeOpened = true;
       document.getElementById('envelopeWrapper').classList.add('open');
+      logToCedric("Mirakiii opened the letter");
 
       setTimeout(() => {
         document.getElementById('envelopeScreen').classList.add('hidden');
@@ -921,7 +976,7 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       }, 800);
     }
 
-    // 2. Typewriter Letter Reveal
+    // 2. Typewriter Letter
     function typewriteLetter(text) {
       const target = document.getElementById('letterText');
       target.textContent = '';
@@ -936,7 +991,7 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       step();
     }
 
-    // Scratch Canvas Mechanic
+    // Scratch Canvas
     function initScratchCanvas() {
       const canvas = document.getElementById('scratchCanvas');
       const stage = document.getElementById('scratchStage');
@@ -960,6 +1015,7 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
 
       let scratching = false;
       let scratchedPixels = 0;
+      let loggedScratch = false;
 
       function getPos(e) {
         const rect = canvas.getBoundingClientRect();
@@ -980,6 +1036,10 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
 
         if (scratchedPixels > 28) {
           canvas.classList.add('cleared');
+          if (!loggedScratch) {
+            loggedScratch = true;
+            logToCedric("Scratched VIP Chef Pass");
+          }
         }
       }
 
@@ -1017,6 +1077,7 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
           document.getElementById('holdIcon').textContent = '💙';
           hint.textContent = 'Unlocked';
           document.getElementById('oneMoreReveal').classList.add('open');
+          logToCedric("Unlocked Trust Promise");
         } else {
           circle.style.strokeDashoffset = circumference * (1 - holdProgressVal);
         }
@@ -1062,12 +1123,17 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       const customBox = document.getElementById('customFoodBox');
       if (choice === 'pasta') {
         customBox.classList.remove('visible');
+        mirakiiiState.foodChoice = "Pasta";
         showResponse('Heheee pasta it is! 🍝');
+        logToCedric("Selected Pasta");
       } else if (choice === 'roll') {
         customBox.classList.remove('visible');
+        mirakiiiState.foodChoice = "Chicken Roll";
         showResponse('Your favourite roll coming uppp! 🌯');
+        logToCedric("Selected Chicken Roll");
       } else if (choice === 'other') {
         customBox.classList.add('visible');
+        mirakiiiState.foodChoice = "Something else";
         document.getElementById('customFoodInput').focus();
         showResponse('Tell me what you want, chef Cedric is ready! 💙');
       }
@@ -1079,7 +1145,10 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
         showResponse('Type your favourite dish first Mirakiiii 🥺💙');
         return;
       }
+      mirakiiiState.foodChoice = "Something else";
+      mirakiiiState.customCraving = val;
       showResponse(`Doneee! "${val}" coming up with extra care! 💙`);
+      logToCedric("Typed custom craving: " + val);
     }
 
     function updateStepDots(step) {
@@ -1106,26 +1175,59 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       } else {
         updateStepDots(3);
         btn.textContent = 'Not today, maybe another time 🫂';
+        mirakiiiState.foodChoice = "Not today, maybe another time";
         showResponse("That's completely okay, Mirakiii. Take your time. ❤️");
+        logToCedric("Confirmed: Not today");
         notTodayStep = 0;
       }
     }
 
-    // Punishment Selector & Copy
-    let selectedPunishment = '';
+    // Punishment & Direct Reply
     function pickPunishment(chipEl, label) {
       document.querySelectorAll('.punishment-chip').forEach(c => c.classList.remove('active'));
       chipEl.classList.add('active');
-      selectedPunishment = label;
-      document.getElementById('copyVerdictBtn').textContent = 'Copy verdict: "' + label + '"';
+      mirakiiiState.punishment = label;
+      logToCedric("Picked punishment: " + label);
+    }
+
+    function buildReplySummary() {
+      const note = document.getElementById('mirakiiiNote').value.trim();
+      const foodText = mirakiiiState.customCraving
+        ? `${mirakiiiState.foodChoice} (${mirakiiiState.customCraving})`
+        : mirakiiiState.foodChoice;
+
+      let msg = `Mirakiii's reply to Cedric:\n`;
+      msg += `• Food: ${foodText}\n`;
+      msg += `• Punishment: ${mirakiiiState.punishment}`;
+      if (note) {
+        msg += `\n• Note: "${note}"`;
+      }
+      return msg;
+    }
+
+    function sendReplyToCedric() {
+      const summary = buildReplySummary();
+      logToCedric("Clicked Send Reply to Cedric");
+
+      const status = document.getElementById('sendStatus');
+      status.textContent = "Sent! Opening chat so you can drop it to Cedric 💙";
+      status.classList.add('visible');
+
+      const encoded = encodeURIComponent(summary);
+      const waUrl = CEDRIC_WHATSAPP
+        ? `https://wa.me/${CEDRIC_WHATSAPP}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+
+      setTimeout(() => {
+        window.open(waUrl, '_blank');
+      }, 350);
     }
 
     function copyVerdict() {
-      const text = selectedPunishment
-        ? `Mirakiii's verdict for Cedric: ${selectedPunishment}`
-        : `Mirakiii's verdict: Take your time, Cedric.`;
+      const summary = buildReplySummary();
+      logToCedric("Copied reply to clipboard");
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).catch(() => {});
+        navigator.clipboard.writeText(summary).catch(() => {});
       }
       document.getElementById('copyVerdictBtn').textContent = 'Copied to clipboard ✓';
     }
