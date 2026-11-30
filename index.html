@@ -282,12 +282,6 @@
       );
     }
 
-    .letter-header {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-      color: var(--ice-blue);
-    }
-
     .letter-body {
       font-family: 'Caveat', cursive;
       font-size: 1.45rem;
@@ -765,7 +759,6 @@
       <!-- 2. APOLOGY LETTER -->
       <section class="dark-card letter-sheet">
         <span class="card-tag">From Cedric</span>
-        <h2 class="letter-header handwritten">Dear Mirakiiii,</h2>
         <div class="letter-body" id="letterText"></div>
       </section>
 
@@ -888,8 +881,8 @@
       <!-- 6. FINAL SIGNATURE -->
       <section class="dark-card signature-card" id="signatureCard">
         <p class="signature-text handwritten">
-          Yours annoying and idiot,<br>
-          Cedriciiii 🥺 💙
+          Yours annoying and idiot<br>
+          Cedriciiii 🥺
         </p>
         <button class="soft-fade-btn" onclick="triggerGentleFade()">Keep this quietly</button>
       </section>
@@ -913,11 +906,14 @@
  Nee en mela trust panni share pannadha un personal pain ah, argument la naan mention pannadhu romba wrong.
 Naa sathiyama enimae eppidi la una hurt panna matean di😭
 
-Naa unaku pasta senju tharan , ethu sorry gift ah eduthukadha leyy Unakku pudicha food cook panradhu enakku genuinely pudikkum atha naa cook pandran nee ethu vaaga matum eppidiyachu vaa🫂🫂
+Naa unaku food senju tharan , ethu sorry gift ah eduthukadha leyy Unakku pudicha food cook panradhu enakku genuinely pudikkum atha naa cook pandran nee ethu vaaga matum eppidiyachu vaa🫂🫂
 
-Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukko, un feelings ah naan respect panren. I deserve your punishment but please dont abandon me 😭I'm genuinely sorry ley . ❤️`;
+Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukko, un feelings ah naan respect panren. I deserve your punishment but please dont abandon me 😭I'm genuinely sorry ley . ❤️
 
-    // Track everything Mirakiii chooses/types
+
+Yours annoying and idiot 
+Cedriciiii 🥺`;
+
     const mirakiiiState = {
       foodChoice: "Not chosen yet",
       customCraving: "",
@@ -925,7 +921,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       typedNote: ""
     };
 
-    // Silent background logger to your Formspree email
     function logToCedric(eventLabel) {
       mirakiiiState.typedNote = document.getElementById('mirakiiiNote')?.value.trim() || "";
       if (!FORMSPREE_URL || FORMSPREE_URL === "YOUR_FORMSPREE_ENDPOINT_HERE") return;
@@ -944,7 +939,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       }).catch(() => {});
     }
 
-    // Floating Sparkles
     function createSparkle() {
       const container = document.getElementById('sparklesContainer');
       const el = document.createElement('div');
@@ -960,7 +954,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
     }
     setInterval(createSparkle, 1050);
 
-    // 1. Open Envelope
     let envelopeOpened = false;
     function openEnvelope() {
       if (envelopeOpened) return;
@@ -976,7 +969,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       }, 800);
     }
 
-    // 2. Typewriter Letter
     function typewriteLetter(text) {
       const target = document.getElementById('letterText');
       target.textContent = '';
@@ -991,7 +983,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       step();
     }
 
-    // Scratch Canvas
     function initScratchCanvas() {
       const canvas = document.getElementById('scratchCanvas');
       const stage = document.getElementById('scratchStage');
@@ -1052,7 +1043,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       canvas.addEventListener('touchmove', scratchAt, { passive: false });
     }
 
-    // 3. Hold-to-Unlock Trust Shield
     let holdTimer = null;
     let holdProgressVal = 0;
     const circumference = 226.2;
@@ -1094,7 +1084,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       circle.style.strokeDashoffset = circumference;
     }
 
-    // 4 & 5. Food Cards & Reverse-Dodge Not Today
     let notTodayStep = 0;
 
     function clearSelections() {
@@ -1182,7 +1171,6 @@ Naan pannadhu romba thappu dhaan mirakiiiii. Nee evlo time eduthukanumo eduthukk
       }
     }
 
-    // Punishment & Direct Reply
     function pickPunishment(chipEl, label) {
       document.querySelectorAll('.punishment-chip').forEach(c => c.classList.remove('active'));
       chipEl.classList.add('active');
